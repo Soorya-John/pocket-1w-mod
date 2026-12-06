@@ -20,13 +20,10 @@ Open the KiCad project in the 2S High Side Switch folder. Pocket-1W-Mod-Gerbers.
 
 ```mermaid
 flowchart LR
-    B["Pocket 2S battery +"] --> F["Fuse"] --> J3["J3 · 2S+ IN"]
-    E["Pocket switched 5 V RF supply"] --> J1["J1 · 5V SIG"]
-    J1 --> Q1["2N7002 gate driver"]
-    Q1 -. enables .-> Q2["AO4409 power switch"]
-    J3 --> Q2 --> J4["J4 · SW+ OUT"] --> V["Boxer module 2S supply input"]
-    G["Pocket battery / radio ground"] --- J2["J2 · GND IN"] --- J5["J5 · GND OUT"] --- M["Boxer module ground"]
-    P["Pocket mainboard"] <-->|RF serial data| D["Boxer module data interface"]
+    B["Pocket 2S battery"] -->|Fused power| S["High-side switch"]
+    P["Pocket radio"] -->|5 V enable| S
+    S -->|Switched battery power| M["Boxer ELRS module"]
+    P <-->|RF serial data| M
 ```
 
 Keep the original switched 5 V feed isolated from J4 and the new module supply. Verify the switched 5 V source, module supply rating and connector pinout on the actual board revisions before wiring. The diagram shows signal functions, not connector pin order. [Community build reference](https://github.com/DongkwanYi/RM-POCKET-1W-MOD)
