@@ -16,14 +16,20 @@ The schematic specifies 10 V maximum input and a 3 A continuous design target. P
 
 Open the KiCad project in the 2S High Side Switch folder. Pocket-1W-Mod-Gerbers.zip contains the manufacturing layers and drill files. The audit folder contains the KiCad electrical, layout and drill reports.
 
-## Boxer internal ELRS module power
+## Wiring the Pocket and Boxer ELRS module
 
-```mermaid
-flowchart LR
-    B["Pocket 2S battery"] -->|Fused power| S["High-side switch"]
-    P["Pocket radio"] -->|5 V enable| S
-    S -->|Switched battery power| M["Boxer ELRS module"]
-    P <-->|RF serial data| M
+Match each wire to the label printed on the switch board.
+
+```text
+                                 Pocket 1W switch board
+                               ┌───────────────────────────┐
+Pocket switched 5 V RF feed ───┤ J1  5V SIG                │
+2S battery (+) ──────[fuse]────┤ J3  2S+ IN     J4  SW+ OUT ├── Boxer 2S supply (+)
+                               │                           │
+2S battery (−) / Pocket GND ───┤ J2  GND IN     J5  GND OUT ├── Boxer ground (−)
+                               └───────────────────────────┘
+
+Pocket RF serial data ──────────────────────────────────────── Boxer RF serial data
 ```
 
 Keep the original switched 5 V feed isolated from J4 and the new module supply. Verify the switched 5 V source, module supply rating and connector pinout on the actual board revisions before wiring. The diagram shows signal functions, not connector pin order. [Community build reference](https://github.com/DongkwanYi/RM-POCKET-1W-MOD)
